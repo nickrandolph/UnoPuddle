@@ -39,14 +39,8 @@
       https://aka.platform.uno/singleproject-features
     -->
     <UnoFeatures>
-      Hosting;
       Toolkit;
-      Logging;
       Mvvm;
-      Configuration;
-      Localization;
-      Navigation;
-      ThemeService;
       Skia;
     </UnoFeatures>
   </PropertyGroup>

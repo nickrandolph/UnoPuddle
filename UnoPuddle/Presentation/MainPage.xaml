@@ -9,6 +9,10 @@
       UseSystemFocusVisuals="False"
       FontFamily="{StaticResource PuddleFont}">
 
+  <Page.DataContext>
+    <local:MainViewModel />
+  </Page.DataContext>
+
   <!-- The page takes the first focus itself, so the search box does not open with its ring on. -->
 
   <!-- The window: a sky with Puddle in it, and the forecast written in the ground. -->

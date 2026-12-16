@@ -27,16 +27,16 @@ public partial class MainViewModel : ObservableObject
     private CancellationTokenSource? _loading;
     private CancellationTokenSource? _searching;
 
-    public MainViewModel(WeatherService weather, IDispatcher dispatcher)
+    public MainViewModel() : this(new WeatherService())
+    {
+    }
+
+    public MainViewModel(WeatherService weather)
     {
         _weather = weather;
         _target = new Target.Search(StartCity);
         Console.WriteLine("puddle: started");
-        // Navigation can make this off the UI thread; everything on show has to change on it.
-        if (!dispatcher.TryEnqueue(() => _ = Load()))
-        {
-            _ = Load();
-        }
+        _ = Load();
     }
 
     /// <summary>The last good answer stays on show while the next one loads, or if it fails.</summary>
