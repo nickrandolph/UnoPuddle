@@ -52,6 +52,15 @@
   </PropertyGroup>
 
   <!--
+    Puddle writes its own numbers, hours and weekdays, so the website does without the culture data
+    of .NET: 0.9 MB less to download. Uno still asks for cultures by name, which must stay allowed.
+  -->
+  <PropertyGroup Condition="$(TargetFramework.Contains('browserwasm'))">
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+  </PropertyGroup>
+
+  <!--
     The website compiles ahead of time the methods listed in Platforms/WebAssembly/aot.profile, the ones that run
     while Puddle starts and is used, and interprets the rest. dev/record-aot-profile.mjs records that list.
   -->

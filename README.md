@@ -38,6 +38,7 @@ The release build of the website is tuned to start quickly:
 
 - Only the Uno features Puddle uses are referenced, the styles of unused controls are trimmed (`UnoXamlResourcesTrimming`), and Open Sans is left out (`UnoDefaultFont`).
 - The methods that run while Puddle starts and is used are compiled ahead of time, from the list in `UnoPuddle/Platforms/WebAssembly/aot.profile`. The rest is interpreted, which keeps the download small.
+- The culture data of .NET is left out (`InvariantGlobalization`), and the IL of compiled methods is stripped (`WasmStripILAfterAOT`).
 - The weather is asked for before the window exists, and Toronto is not looked up.
 
 Measured on one machine with `node dev/measure.mjs`, as medians of three cold loads from a local server:
@@ -45,7 +46,7 @@ Measured on one machine with `node dev/measure.mjs`, as medians of three cold lo
 | | App on screen | Weather on screen | Download (gzipped) | Main thread busy, rainy scene |
 | --- | --- | --- | --- | --- |
 | First version | 4.7 s | 8.3 s | 18.7 MB | 67% |
-| Now | 1.4 s | 2.2 s | 16.6 MB | 27% |
+| Now, on .NET 11 | 1.4 s | 2.2 s | 15.9 MB | 27% |
 
 After a change to what runs at startup, or a new version of Uno, record the profile again: publish with `-p:UnoGenerateAotProfile=true`, serve the result, and run `node dev/record-aot-profile.mjs <address>`.
 
