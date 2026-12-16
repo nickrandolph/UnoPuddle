@@ -5,7 +5,11 @@
       xmlns:utu="using:Uno.Toolkit.UI"
       NavigationCacheMode="Required"
       RequestedTheme="Light"
+      IsTabStop="True"
+      UseSystemFocusVisuals="False"
       FontFamily="{StaticResource PuddleFont}">
+
+  <!-- The page takes the first focus itself, so the search box does not open with its ring on. -->
 
   <!-- The window: a sky with Puddle in it, and the forecast written in the ground. -->
   <Grid Background="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Sky}">
