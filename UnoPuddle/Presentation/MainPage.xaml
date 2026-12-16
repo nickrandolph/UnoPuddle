@@ -2,16 +2,293 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:local="using:UnoPuddle.Presentation"
-      xmlns:uen="using:Uno.Extensions.Navigation.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
-      xmlns:us="using:Uno.Simple"
       NavigationCacheMode="Required"
-      Background="{ThemeResource BackgroundBrush}">
-  <Grid utu:SafeArea.Insets="VisibleBounds">
-    <TextBlock Text="Hello Uno Platform!"
-               AutomationProperties.AutomationId="HelloTextBlock"
-               FontSize="20"
-               HorizontalAlignment="Center"
-               VerticalAlignment="Center" />
+      RequestedTheme="Light"
+      FontFamily="{StaticResource PuddleFont}">
+
+  <!-- The window: a sky with Puddle in it, and the forecast written in the ground. -->
+  <Grid Background="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Sky}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="300" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- The ground: a hill across the window, and everything below it. -->
+    <Path Grid.Row="1"
+          Data="M0 44 Q220 -14 440 44z"
+          Fill="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Ground}"
+          Stretch="Fill"
+          Height="46"
+          VerticalAlignment="Bottom" />
+    <Border Grid.Row="2"
+            Margin="0,-1,0,0"
+            Background="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Ground}" />
+
+    <!-- The search box and the units. The sky goes on behind a notch or the clock. -->
+    <Border Grid.Row="0" utu:SafeArea.Insets="Top">
+      <Grid MaxWidth="388" Margin="20,16,12,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBox x:Name="Search"
+                 Style="{StaticResource SearchBoxStyle}"
+                 Text="{Binding Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 PlaceholderText="Search for a city"
+                 KeyDown="OnSearchKeyDown" />
+        <Button x:Name="Units"
+                Grid.Column="1"
+                Style="{StaticResource DimButtonStyle}"
+                Margin="8,0,0,0"
+                Padding="10,6"
+                AutomationProperties.Name="Switch between Celsius and Fahrenheit"
+                Command="{Binding ToggleUnitsCommand}">
+          <TextBlock Text="{Binding UnitsLabel}"
+                     FontSize="18"
+                     FontWeight="Bold"
+                     Foreground="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Ink}" />
+        </Button>
+      </Grid>
+    </Border>
+
+    <!-- The scene, 400 wide. A phone narrower than that gets all of it, a little smaller. -->
+    <Viewbox Grid.Row="1"
+             Margin="10,0"
+             MaxWidth="400"
+             Stretch="Uniform"
+             StretchDirection="DownOnly"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Bottom">
+      <Canvas Width="400" Height="300">
+
+        <!-- Puddle. A tap tries on the next outfit. -->
+        <Button x:Name="Puddle"
+                Style="{StaticResource PlainButtonStyle}"
+                AutomationProperties.Name="Puddle. Change outfit"
+                Command="{Binding NextOutfitCommand}">
+          <ContentControl Width="400"
+                          Height="300"
+                          IsTabStop="False"
+                          Content="{Binding Mood}"
+                          ContentTemplateSelector="{StaticResource SceneSelector}" />
+        </Button>
+
+        <!-- The place and its weather now, written on the sky. -->
+        <StackPanel Canvas.Left="10"
+                    Canvas.Top="8"
+                    Width="190"
+                    IsHitTestVisible="False"
+                    Visibility="{Binding HasReport}">
+          <TextBlock x:Name="Place"
+                     Text="{Binding PlaceName}"
+                     Margin="0,5,0,-5"
+                     FontSize="24"
+                     FontWeight="Bold"
+                     LineHeight="34"
+                     LineStackingStrategy="BlockLineHeight"
+                     TextTrimming="CharacterEllipsis"
+                     Foreground="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Ink}" />
+          <TextBlock Text="{Binding Region}"
+                     Margin="0,2,0,-2"
+                     FontSize="14"
+                     FontWeight="Medium"
+                     LineHeight="20"
+                     LineStackingStrategy="BlockLineHeight"
+                     TextTrimming="CharacterEllipsis"
+                     Foreground="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Ink}" />
+          <TextBlock x:Name="Temperature"
+                     Text="{Binding Temperature}"
+                     Margin="-3,-14,0,-26"
+                     FontSize="76"
+                     FontWeight="ExtraBold"
+                     LineHeight="120"
+                     LineStackingStrategy="BlockLineHeight"
+                     Foreground="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Ink}" />
+          <TextBlock x:Name="Summary"
+                     Text="{Binding Summary}"
+                     Margin="0,3,0,0"
+                     FontSize="15"
+                     FontWeight="Medium"
+                     LineHeight="21"
+                     LineStackingStrategy="BlockLineHeight"
+                     TextWrapping="Wrap"
+                     Foreground="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Ink}" />
+        </StackPanel>
+
+        <!-- What Puddle says, with a button when trying again could help. -->
+        <Canvas Canvas.Left="10" Canvas.Top="184">
+          <Path Data="M176 22 L198 30 L176 42z" Fill="White" />
+          <Border Width="180"
+                  Background="White"
+                  CornerRadius="16"
+                  Padding="14,8,12,4">
+            <StackPanel>
+              <TextBlock x:Name="Says"
+                         Text="{Binding Says}"
+                         Margin="0,3,0,-3"
+                         FontSize="15"
+                         FontWeight="Medium"
+                         LineHeight="21"
+                         LineStackingStrategy="BlockLineHeight"
+                         TextWrapping="Wrap"
+                         Foreground="{StaticResource BubbleInkBrush}" />
+              <Button x:Name="Retry"
+                      Style="{StaticResource DimButtonStyle}"
+                      Margin="0,4,0,6"
+                      Padding="12,4,12,1"
+                      Background="{StaticResource RetryBrush}"
+                      Visibility="{Binding CanRetry}"
+                      Command="{Binding RetryCommand}">
+                <TextBlock Text="Try again"
+                           FontSize="15"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource BubbleInkBrush}" />
+              </Button>
+            </StackPanel>
+          </Border>
+        </Canvas>
+      </Canvas>
+    </Viewbox>
+
+    <!-- The forecast, written in the ground. It goes on behind a home bar. -->
+    <ScrollViewer Grid.Row="2"
+                  VerticalScrollBarVisibility="Auto"
+                  Visibility="{Binding HasReport}">
+      <Border utu:SafeArea.Insets="Bottom">
+        <StackPanel MaxWidth="380" Margin="20,12,20,12" Spacing="16">
+
+          <!-- The hours, side by side. -->
+          <ItemsRepeater ItemsSource="{Binding Hours}">
+            <ItemsRepeater.Layout>
+              <UniformGridLayout Orientation="Horizontal"
+                                 MaximumRowsOrColumns="7"
+                                 MinItemWidth="38"
+                                 ItemsStretch="Fill" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Spacing="3">
+                  <TextBlock Text="{Binding Label}"
+                             FontSize="14"
+                             FontWeight="Medium"
+                             HorizontalAlignment="Center"
+                             Foreground="{Binding Scene, Converter={StaticResource Palette}, ConverterParameter=Text}" />
+                  <ContentControl HorizontalAlignment="Center"
+                                  IsTabStop="False"
+                                  Content="{Binding Mood}"
+                                  ContentTemplateSelector="{StaticResource SymbolSelector}" />
+                  <TextBlock Text="{Binding Temperature}"
+                             FontSize="17"
+                             FontWeight="Bold"
+                             HorizontalAlignment="Center"
+                             Foreground="{Binding Scene, Converter={StaticResource Palette}, ConverterParameter=Text}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+          </ItemsRepeater>
+
+          <!-- The days, each with a bar from its low to its high on the scale of them all. -->
+          <ItemsRepeater ItemsSource="{Binding Days}">
+            <ItemsRepeater.Layout>
+              <StackLayout Spacing="4" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+              <DataTemplate>
+                <Grid Height="32">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="56" />
+                    <ColumnDefinition Width="34" />
+                    <ColumnDefinition Width="46" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="46" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Label}"
+                             FontSize="17"
+                             FontWeight="Bold"
+                             VerticalAlignment="Center"
+                             Foreground="{Binding Scene, Converter={StaticResource Palette}, ConverterParameter=Text}" />
+                  <ContentControl Grid.Column="1"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  IsTabStop="False"
+                                  Content="{Binding Mood}"
+                                  ContentTemplateSelector="{StaticResource SymbolSelector}" />
+                  <TextBlock Grid.Column="2"
+                             Text="{Binding Low}"
+                             Margin="0,0,10,0"
+                             FontSize="17"
+                             FontWeight="Bold"
+                             HorizontalAlignment="Right"
+                             VerticalAlignment="Center"
+                             Foreground="{Binding Scene, Converter={StaticResource Palette}, ConverterParameter=Text}" />
+                  <Grid Grid.Column="3" Height="8">
+                    <Border CornerRadius="4"
+                            Background="{Binding Scene, Converter={StaticResource Palette}, ConverterParameter=Track}" />
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding Before}" />
+                        <ColumnDefinition Width="{Binding Span}" />
+                        <ColumnDefinition Width="{Binding After}" />
+                      </Grid.ColumnDefinitions>
+                      <Border Grid.Column="1"
+                              CornerRadius="4"
+                              Background="{Binding Scene, Converter={StaticResource Palette}, ConverterParameter=Bar}" />
+                    </Grid>
+                  </Grid>
+                  <TextBlock Grid.Column="4"
+                             Text="{Binding High}"
+                             FontSize="17"
+                             FontWeight="Bold"
+                             HorizontalAlignment="Right"
+                             VerticalAlignment="Center"
+                             Foreground="{Binding Scene, Converter={StaticResource Palette}, ConverterParameter=Text}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+          </ItemsRepeater>
+
+          <TextBlock Text="Weather data by Open-Meteo.com"
+                     FontSize="12"
+                     FontWeight="Medium"
+                     Foreground="{Binding Mood, Converter={StaticResource Palette}, ConverterParameter=Text}" />
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+
+    <!-- The places that match what is typed, over the scene. -->
+    <Border Grid.Row="1"
+            Grid.RowSpan="2"
+            Canvas.ZIndex="10"
+            MaxWidth="388"
+            Margin="20,6,12,0"
+            VerticalAlignment="Top"
+            Background="White"
+            CornerRadius="18"
+            Padding="6"
+            Visibility="{Binding HasSuggestions}">
+      <ItemsControl ItemsSource="{Binding Suggestions}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Button Style="{StaticResource DimButtonStyle}"
+                    Padding="12,7,12,4"
+                    HorizontalAlignment="Stretch"
+                    Click="OnSuggestionClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{Binding Name}"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource BubbleInkBrush}" />
+                <TextBlock Text="{Binding Region}"
+                           FontSize="16"
+                           FontWeight="Medium"
+                           Foreground="{StaticResource RegionInkBrush}" />
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Border>
   </Grid>
 </Page>

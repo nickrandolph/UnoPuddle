@@ -1,0 +1,74 @@
+<UserControl x:Class="UnoPuddle.Presentation.Scenes.SunnyScene"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="400"
+             Height="300">
+  <!-- Puddle dressed for sunny weather, and the sky behind them. The ground starts at y = 262. -->
+  <Canvas Width="400" Height="300">
+    <VisualStateManager.VisualStateGroups>
+      <VisualStateGroup>
+        <!-- Always active: its storyboard is what moves the scene, for as long as the scene is shown. -->
+        <VisualState x:Name="Moving">
+          <VisualState.StateTriggers>
+            <StateTrigger IsActive="True" />
+          </VisualState.StateTriggers>
+          <Storyboard>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Part1" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)" Duration="0:0:40" RepeatBehavior="Forever" EnableDependentAnimation="True">
+              <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+              <LinearDoubleKeyFrame KeyTime="0:0:40" Value="360" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Part2" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)" Duration="0:0:2.4" RepeatBehavior="Forever" EnableDependentAnimation="True">
+              <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+              <EasingDoubleKeyFrame KeyTime="0:0:1.2" Value="-7">
+                <EasingDoubleKeyFrame.EasingFunction>
+                  <SineEase EasingMode="EaseIn" />
+                </EasingDoubleKeyFrame.EasingFunction>
+              </EasingDoubleKeyFrame>
+              <EasingDoubleKeyFrame KeyTime="0:0:2.4" Value="0">
+                <EasingDoubleKeyFrame.EasingFunction>
+                  <SineEase EasingMode="EaseOut" />
+                </EasingDoubleKeyFrame.EasingFunction>
+              </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+          </Storyboard>
+        </VisualState>
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+
+    <!-- The sun's rays, turning -->
+    <Canvas x:Name="Part1" Canvas.Left="258" Canvas.Top="2" Width="140" Height="140" RenderTransformOrigin="0.5,0.5">
+      <Canvas.RenderTransform>
+        <CompositeTransform />
+      </Canvas.RenderTransform>
+      <Path Data="M70 4v14 M103 12.8l-7 12.1 M127.2 37l-12.1 7 M136 70h-14 M127.2 103l-12.1 -7 M103 127.2l-7 -12.1 M70 136v-14 M37 127.2l7 -12.1 M12.8 103l12.1 -7 M4 70h14 M12.8 37l12.1 7 M37 12.8l7 12.1" Stroke="#FFD24A" StrokeThickness="7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+    </Canvas>
+    <Ellipse Canvas.Left="287" Canvas.Top="31" Width="82" Height="82" Fill="#FFD24A" />
+    <!-- Puddle's shadow -->
+    <Ellipse Canvas.Left="224" Canvas.Top="261" Width="124" Height="18" Fill="#000000" Opacity="0.18" />
+    <!-- Puddle -->
+    <Canvas x:Name="Part2" Canvas.Left="206" Canvas.Top="84" Width="160" Height="190" RenderTransformOrigin="0.5,0.5">
+      <Canvas.RenderTransform>
+        <CompositeTransform />
+      </Canvas.RenderTransform>
+      <!-- Feet -->
+      <Ellipse Canvas.Left="39" Canvas.Top="175" Width="34" Height="16" Fill="#1F5FAE" />
+      <Ellipse Canvas.Left="87" Canvas.Top="175" Width="34" Height="16" Fill="#1F5FAE" />
+      <!-- Body -->
+      <Path Data="M80 4 C92 34 148 76 148 122 A68 60 0 0 1 12 122 C12 76 68 34 80 4z" Fill="#2F7FD8" />
+      <Path Data="M72 44 C56 62 32 84 28 108 C26 118 36 118 38 110 C42 90 62 72 76 54 C82 46 78 38 72 44z" Fill="#62A8F0" />
+      <Ellipse Canvas.Left="24" Canvas.Top="127" Width="20" Height="14" Fill="#FF9DB0" />
+      <Ellipse Canvas.Left="116" Canvas.Top="127" Width="20" Height="14" Fill="#FF9DB0" />
+      <!-- Face -->
+      <Path Data="M66 133 Q82 148 95 130" Stroke="#10233F" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+      <!-- Outfit -->
+      <Path Data="M74 106 Q80 102 86 106 M33 105 L18 100 M127 105 L142 100" Stroke="#10233F" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+      <Path Data="M36 98 H70 Q77 98 76 106 Q73 126 54 126 Q34 126 31 106 Q30 98 36 98z M90 98 H124 Q130 98 129 106 Q126 126 106 126 Q87 126 84 106 Q83 98 90 98z" Fill="#10233F" />
+      <Path Data="M42 110 L50 104 M96 110 L104 104" Stroke="#6F8FB8" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+      <!-- An ice lolly -->
+      <Path Data="M146 158 V174" Stroke="#E9C08A" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+      <Path Data="M133 124 A13 13 0 0 1 159 124 V156 Q159 160 155 160 H137 Q133 160 133 156z" Fill="#FF6F7D" />
+      <Path Data="M141 128 V148" Stroke="#FFB0B6" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+      <Ellipse Canvas.Left="134" Canvas.Top="159" Width="20" Height="18" Fill="#1F5FAE" />
+    </Canvas>
+  </Canvas>
+</UserControl>

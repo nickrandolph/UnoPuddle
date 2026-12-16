@@ -6,7 +6,6 @@ global using Microsoft.Extensions.Logging;
 global using Microsoft.Extensions.Options;
 global using UnoPuddle.Models;
 global using UnoPuddle.Presentation;
-global using UnoPuddle.Services.Endpoints;
-global using Uno.Extensions.Http.Kiota;
+global using UnoPuddle.Services;
 global using ApplicationExecutionState = Windows.ApplicationModel.Activation.ApplicationExecutionState;
-[assembly: Uno.Extensions.Reactive.Config.BindableGenerationTool(3)]
+
