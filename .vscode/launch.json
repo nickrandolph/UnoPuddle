@@ -26,7 +26,7 @@
       "server": {
         "runtimeExecutable": "dotnet",
         "program": "run",
-        "args": ["--no-build","-f","net10.0-browserwasm","--launch-profile", "UnoPuddle (WebAssembly)"],
+        "args": ["--no-build","-f","net11.0-browserwasm","--launch-profile", "UnoPuddle (WebAssembly)"],
         "outputCapture": "std",
         "timeout": 30000,
         "cwd": "${workspaceFolder}/UnoPuddle"
@@ -47,7 +47,7 @@
       "server": {
         "runtimeExecutable": "dotnet",
         "program": "run",
-        "args": ["--no-build","-f","net10.0-browserwasm","--launch-profile", "UnoPuddle (WebAssembly)"],
+        "args": ["--no-build","-f","net11.0-browserwasm","--launch-profile", "UnoPuddle (WebAssembly)"],
         "outputCapture": "std",
         "timeout": 30000,
         "cwd": "${workspaceFolder}/UnoPuddle"
@@ -62,7 +62,7 @@
       "request": "launch",
       "preLaunchTask": "build-desktop",
       // If you have changed target frameworks, make sure to update the program path.
-      "program": "${workspaceFolder}/UnoPuddle/bin/Debug/net10.0-desktop/UnoPuddle.dll",
+      "program": "${workspaceFolder}/UnoPuddle/bin/Debug/net11.0-desktop/UnoPuddle.dll",
       "args": [],
       "launchSettingsProfile": "UnoPuddle (Desktop)",
       "env": {

@@ -1,8 +1,8 @@
 // Records the AOT profile: which methods Puddle runs while it starts and is used.
 // A release build then compiles those methods ahead of time and leaves the rest to the interpreter.
 //
-//   dotnet publish UnoPuddle/UnoPuddle.csproj -c Release -f net10.0-browserwasm
-//       -p:TargetFrameworksOverride=net10.0-browserwasm -p:UnoGenerateAotProfile=true -o <folder>
+//   dotnet publish UnoPuddle/UnoPuddle.csproj -c Release -f net11.0-browserwasm
+//       -p:TargetFrameworksOverride=net11.0-browserwasm -p:UnoGenerateAotProfile=true -o <folder>
 //   (serve <folder>/wwwroot)
 //   node dev/record-aot-profile.mjs http://127.0.0.1:8802/ [where to write it]
 //

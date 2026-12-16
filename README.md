@@ -20,13 +20,13 @@ The interface is all XAML. Nothing is drawn in C#.
 You need the .NET 10 SDK. [`uno-check`](https://platform.uno/docs/articles/external/uno.check/doc/using-uno-check.html) installs the rest.
 
 ```sh
-dotnet run --project UnoPuddle -f net10.0-desktop                # Toronto
-dotnet run --project UnoPuddle -f net10.0-desktop -- "Lisbon"    # anywhere else
-dotnet run --project UnoPuddle -f net10.0-desktop -- --check     # print the live weather, with no window
+dotnet run --project UnoPuddle -f net11.0-desktop                # Toronto
+dotnet run --project UnoPuddle -f net11.0-desktop -- "Lisbon"    # anywhere else
+dotnet run --project UnoPuddle -f net11.0-desktop -- --check     # print the live weather, with no window
 dotnet test UnoPuddle.Tests
 ```
 
-To build a single platform without the workloads of the others, add `-p:TargetFrameworksOverride=net10.0-desktop` (or `net10.0-browserwasm`, and so on).
+To build a single platform without the workloads of the others, add `-p:TargetFrameworksOverride=net11.0-desktop` (or `net11.0-browserwasm`, and so on).
 
 ## The website
 

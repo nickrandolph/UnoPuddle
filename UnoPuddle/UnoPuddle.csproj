@@ -1,7 +1,7 @@
 <Project Sdk="Uno.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-tvos;net10.0-windows10.0.26100;net10.0-browserwasm;net10.0-desktop;net10.0</TargetFrameworks>
-    <!-- Build one platform only: dotnet build -p:TargetFrameworksOverride=net10.0-desktop -->
+    <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-tvos;net11.0-windows10.0.26100;net11.0-browserwasm;net11.0-desktop;net11.0</TargetFrameworks>
+    <!-- Build one platform only: dotnet build -p:TargetFrameworksOverride=net11.0-desktop -->
     <TargetFrameworks Condition="'$(TargetFrameworksOverride)' != ''">$(TargetFrameworksOverride)</TargetFrameworks>
 
     <OutputType>Exe</OutputType>
@@ -57,6 +57,8 @@
   -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release' AND $(TargetFramework.Contains('browserwasm')) AND '$(UnoGenerateAotProfile)' != 'true'">
     <WasmShellMonoRuntimeExecutionMode>InterpreterAndAOT</WasmShellMonoRuntimeExecutionMode>
+    <!-- Once a method is compiled, its IL is of no use: leave it out of the download. -->
+    <WasmStripILAfterAOT>true</WasmStripILAfterAOT>
   </PropertyGroup>
 
 </Project>
