@@ -102,7 +102,7 @@ async function once(port) {
   } finally {
     browser.kill();
     await sleep(500);
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } catch { /* Chrome still holds it */ }
   }
 }
 
