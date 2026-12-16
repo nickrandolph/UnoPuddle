@@ -15,7 +15,7 @@ public record DayItem(string Label, Mood Mood, string Low, string High,
 public partial class MainViewModel : ObservableObject
 {
     /// <summary>The city to open on, instead of Toronto. Set it before the application starts.</summary>
-    public static string StartCity { get; set; } = "Toronto";
+    public static string StartCity { get; set; } = HomeCity;
 
     private enum Stage { Pending, Ready, Failed }
 
@@ -27,14 +27,37 @@ public partial class MainViewModel : ObservableObject
     private CancellationTokenSource? _loading;
     private CancellationTokenSource? _searching;
 
-    public MainViewModel() : this(new WeatherService())
+    private const string HomeCity = "Toronto";
+
+    /// <summary>Where Toronto is, which saves looking it up at every start.</summary>
+    private static readonly Place Home = new(HomeCity, 43.70643, -79.39864, "Canada", "Ontario");
+
+    private static Target StartTarget => StartCity == HomeCity ? new Target.At(Home) : new Target.Search(StartCity);
+
+    private static (Target Target, WeatherService Weather, Task<Report?> Report)? _early;
+
+    /// <summary>
+    /// Asks for the weather of <see cref="StartCity"/> before there is a window to show it in,
+    /// so that the answer is on its way while the application starts.
+    /// </summary>
+    public static void AskEarly()
+    {
+        if (_early is null)
+        {
+            var weather = new WeatherService();
+            var target = StartTarget;
+            _early = (target, weather, weather.FetchReport(target));
+        }
+    }
+
+    public MainViewModel() : this(_early?.Weather ?? new WeatherService())
     {
     }
 
     public MainViewModel(WeatherService weather)
     {
         _weather = weather;
-        _target = new Target.Search(StartCity);
+        _target = _early?.Target ?? StartTarget;
         Console.WriteLine("puddle: started");
         _ = Load();
     }
@@ -141,7 +164,12 @@ public partial class MainViewModel : ObservableObject
         Refresh();
         try
         {
-            var report = await _weather.FetchReport(_target, loading.Token);
+            // The first answer may have been asked for already.
+            var early = _early;
+            _early = null;
+            var report = early is { } asked && ReferenceEquals(asked.Weather, _weather) && _target == asked.Target
+                ? await asked.Report
+                : await _weather.FetchReport(_target, loading.Token);
             if (loading.IsCancellationRequested)
             {
                 return;

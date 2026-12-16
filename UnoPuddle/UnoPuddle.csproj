@@ -43,6 +43,20 @@
       Mvvm;
       Skia;
     </UnoFeatures>
+
+    <!-- Leave out the styles of controls the app never uses: a smaller download and a faster start. -->
+    <UnoXamlResourcesTrimming>true</UnoXamlResourcesTrimming>
+
+    <!-- Every text is in Baloo 2, so leave out Open Sans, which is 12 MB of fonts. -->
+    <UnoDefaultFont>None</UnoDefaultFont>
+  </PropertyGroup>
+
+  <!--
+    The website compiles ahead of time the methods listed in Platforms/WebAssembly/aot.profile, the ones that run
+    while Puddle starts and is used, and interprets the rest. dev/record-aot-profile.mjs records that list.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' AND $(TargetFramework.Contains('browserwasm')) AND '$(UnoGenerateAotProfile)' != 'true'">
+    <WasmShellMonoRuntimeExecutionMode>InterpreterAndAOT</WasmShellMonoRuntimeExecutionMode>
   </PropertyGroup>
 
 </Project>

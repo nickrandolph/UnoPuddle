@@ -18,6 +18,7 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         UseStartCity(args.Arguments);
+        MainViewModel.AskEarly();
 
         MainWindow = new Window { Title = "Puddle" };
 #if DEBUG
@@ -42,7 +43,7 @@ public partial class App : Application
     /// The city to open on, instead of Toronto: the first argument on a desktop (<c>UnoPuddle "Lisbon"</c>),
     /// or <c>?city=Lisbon</c> in the address of the web page.
     /// </summary>
-    private static void UseStartCity(string? arguments)
+    internal static void UseStartCity(string? arguments)
     {
         string? city = null;
         if (OperatingSystem.IsBrowser())
