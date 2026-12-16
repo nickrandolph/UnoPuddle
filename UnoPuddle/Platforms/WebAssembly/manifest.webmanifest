@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "UnoPuddle",
+  "display": "standalone",
+  "name": "UnoPuddle",
+  "short_name": "UnoPuddle",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}
