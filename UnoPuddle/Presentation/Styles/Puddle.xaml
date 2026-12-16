@@ -11,6 +11,7 @@
   <SolidColorBrush x:Key="RegionInkBrush" Color="#4A5E78" />
   <SolidColorBrush x:Key="PlaceholderInkBrush" Color="#9E9E9E" />
   <SolidColorBrush x:Key="RetryBrush" Color="#FFD24A" />
+  <SolidColorBrush x:Key="FocusRingBrush" Color="#0078D7" />
 
   <!-- The colours of each mood: the sky and what is written on it, the ground and what is written there. -->
   <local:PaletteConverter x:Key="Palette">
@@ -209,6 +210,18 @@
       <Setter.Value>
         <ControlTemplate TargetType="TextBox">
           <Grid Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver" />
+                <VisualState x:Name="Disabled" />
+                <VisualState x:Name="Focused">
+                  <VisualState.Setters>
+                    <Setter Target="FocusBorder.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
             <ScrollViewer x:Name="ContentElement"
                           Padding="{TemplateBinding Padding}"
                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -218,6 +231,13 @@
                           VerticalScrollBarVisibility="Hidden"
                           IsTabStop="False"
                           ZoomMode="Disabled" />
+            <!-- The ring around the box while somebody types in it. -->
+            <Border x:Name="FocusBorder"
+                    BorderBrush="{StaticResource FocusRingBrush}"
+                    BorderThickness="2"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0"
+                    IsHitTestVisible="False" />
             <TextBlock x:Name="PlaceholderTextContentPresenter"
                        Margin="{TemplateBinding Padding}"
                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"

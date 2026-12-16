@@ -274,6 +274,7 @@
             <Button Style="{StaticResource DimButtonStyle}"
                     Padding="12,7,12,4"
                     HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
                     Click="OnSuggestionClick">
               <StackPanel Orientation="Horizontal" Spacing="8">
                 <TextBlock Text="{Binding Name}"
