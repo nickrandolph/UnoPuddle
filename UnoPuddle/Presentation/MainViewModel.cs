@@ -31,6 +31,7 @@ public partial class MainViewModel : ObservableObject
     {
         _weather = weather;
         _target = new Target.Search(StartCity);
+        Console.WriteLine("puddle: started");
         // Navigation can make this off the UI thread; everything on show has to change on it.
         if (!dispatcher.TryEnqueue(() => _ = Load()))
         {
@@ -244,5 +245,12 @@ public partial class MainViewModel : ObservableObject
 
     private static GridLength Star(double value) => new(Math.Max(value, 0), GridUnitType.Star);
 
-    partial void OnReportChanged(Report? value) => Refresh();
+    partial void OnReportChanged(Report? value)
+    {
+        Refresh();
+        Console.WriteLine($"puddle: weather shown for {value?.Place.Name}");
+    }
+
+    // Lines like these, as the original prints, also let a script time the start and find an outfit.
+    partial void OnMoodChanged(Mood value) => Console.WriteLine($"puddle: dressed for {value}");
 }
